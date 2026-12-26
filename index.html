@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Юлия Пешко · Дизайн и разработка сайтов на Tilda</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#faf7f2">
+<link rel="icon" type="image/webp" href="assets/mark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#432e29;--brown:#48342f;--light:#faf7f2;--butter:#fff5b4}
+html{background:var(--ink);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:400 16px/1.26 'Inter Tight','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,a,input,textarea{font:inherit;color:inherit}button,a{cursor:pointer;touch-action:manipulation}
+button{border:none;background:none;padding:0}a{text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid #2895da;outline-offset:4px}
+h1,h2,p{margin:0}
+.sheet{background:var(--light);overflow:hidden;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
+.invite{display:flex;flex:1;align-items:center;width:100%;padding:clamp(54px,4.9vw,108px) 3.125vw max(28px,1.35vw)}
+.row{display:grid;grid-template-columns:55% 41.22%;justify-content:space-between;width:100%;align-items:start}
+h1{width:80.5%}h1 svg{display:block;width:100%;overflow:visible;margin-top:-.15vw}
+.pitch{color:var(--brown);font-size:clamp(17px,1.25vw,30px);line-height:1.215;max-width:29em;text-wrap:pretty;letter-spacing:-.012em}
+.choose{display:flex;gap:clamp(10px,1vw,25px);max-width:36em;padding-top:clamp(23px,1.78vw,48px);font-size:clamp(14px,.89vw,22px)}
+.choice{flex:1;display:grid;gap:10px;text-align:center;align-content:start}
+.cta{display:flex;align-items:center;justify-content:center;min-height:clamp(46px,2.61vw,66px);border:1px solid var(--brown);padding:10px 12px;border-radius:5px;line-height:1.18;background:var(--brown);color:var(--butter);transition:color .22s,background-color .22s,border-color .22s}
+.cta.outline{color:var(--brown);background:transparent}
+.cta:is(:hover,:focus-visible){color:var(--ink);background:var(--butter);border-color:var(--ink)}
+small{font-size:.92em;opacity:.85}
+.works{position:relative;isolation:isolate}
+.pile{position:relative;height:16.875vw}
+.print{display:block;position:absolute;z-index:var(--z);width:var(--w);height:var(--h);left:var(--cx);bottom:0;transform-origin:50% 0;transform:translate(-50%,var(--down)) rotate(var(--angle));transition:transform .47s cubic-bezier(.17,.8,.18,1),box-shadow .45s;box-shadow:0 10px 26px #432e2930,0 0 6px #432e2910;border-radius:max(4px,.31vw);background:var(--light);overflow:hidden;will-change:transform}
+.print img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;pointer-events:none;user-select:none}
+.print[data-key="serum"] img{object-position:center 34.5%}
+.print.on{z-index:12;transform:translate(calc(-50% + var(--lean-x,0px)),-1.2vw) rotate(var(--tilt,0deg));box-shadow:0 12px 38px #2514094a,0 0 5px #26140915}
+.print.on{overflow:visible}.print img{border-radius:inherit}.print.on:after{content:"";position:absolute;top:99%;height:4vw;width:100%;left:0}
+.print.enter{transform:translate(-50%,112%) rotate(var(--angle))}
+.hint{position:absolute;pointer-events:none;z-index:11;bottom:calc(11.9vw + 2px);left:53%;width:max-content;color:var(--ink);border:1px solid #13acff61;display:flex;justify-content:flex-end;padding:0 0 1.15vw .78vw;transition:opacity .22s}
+.hint span{background:var(--butter);font-size:clamp(12px,.89vw,20px);padding:.41vw 1.02vw;border-radius:4px}
+.hint svg{position:absolute;bottom:0;left:0;width:max(15px,1.3vw);height:auto;fill:var(--butter);filter:drop-shadow(0 1px .5px #43312825)}
+.hint:before,.hint:after{content:"";position:absolute;left:-2px;top:-2px;width:3px;height:3px;background:white;outline:1px solid #6cc5ff;box-shadow:0 0 0 0 white}
+.hint:after{left:auto;top:auto;bottom:-2px;right:-2px}
+.pile.active .hint{opacity:0}
+footer{position:relative;z-index:15;background:var(--ink);color:var(--light)}
+.bar{margin:0 3.125vw;border-bottom:1px solid #faf7f23d;min-height:clamp(90px,6.66vw,166px);display:flex;align-items:center;justify-content:space-between;font-size:clamp(14px,.94vw,23px)}
+.brand,.links,.social{display:flex;align-items:center}.links,.social{gap:clamp(24px,2.92vw,70px)}.brand{font-size:clamp(20px,1.3vw,34px);font-weight:600;letter-spacing:-.04em;gap:.65vw}
+.brand img{width:clamp(29px,1.82vw,47px)}
+.social a:first-child{color:var(--butter)}
+.bar :is(a,button){position:relative;padding:12px 0}
+.bar :is(a,button):after{content:"";position:absolute;left:0;bottom:9px;right:0;height:1px;background:currentColor;transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.bar :is(a,button):hover:after{transform:scaleX(1)}
+canvas{display:block;width:100%;height:24.375vw;touch-action:pan-y;cursor:crosshair}
+dialog{background:var(--light);border:0;border-radius:11px;width:min(510px,94vw);padding:38px;max-height:88svh;color:var(--brown);box-shadow:0 25px 85px #25141150;overscroll-behavior:contain}
+dialog::backdrop{background:#2c1e19a8;backdrop-filter:blur(5px)}
+.close{position:absolute;right:8px;top:8px;line-height:40px;width:40px;font-size:26px}
+dialog h2{margin-bottom:20px;font-size:30px;font-weight:550;letter-spacing:-.045em;line-height:1.05}
+dialog p{margin:14px 0}dialog label{font-size:14px;display:block;margin:14px 0}
+dialog input,dialog textarea{display:block;resize:vertical;margin:5px 0;width:100%;background:#fffaf4;border:1px solid #432e2966;padding:11px 12px;border-radius:5px;font-size:16px;outline-color:var(--brown)}
+dialog .cta{width:100%;margin-top:20px}dialog ol{padding-left:22px}dialog li{padding:8px 0}
+.price{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;border-top:1px solid #d6cec9;padding:14px 0;font-size:15px}.price b{white-space:nowrap;font-weight:500}.pnote{font-size:14px}
+@media(min-width:1450px){.pitch{max-width:29.6em}.choose{width:30.73vw;max-width:none}}
+@media(max-width:1439px){.pitch br{display:none}.pitch{max-width:37.5vw}}@media(max-width:1050px){.row{grid-template-columns:49% 49%} h1{width:98%}.pitch{font-size:16px;max-width:46vw}.invite{padding-top:46px}.choose{padding-top:20px}.links,.social{gap:18px}.cta{padding:9px 5px}.hint{left:49%}.bar{min-height:84px}}
+@media(max-width:800px){
+.invite{display:block;padding:44px 5.2vw 0}.row{display:block}h1{max-width:540px;width:100%;margin-bottom:23px}
+.pitch{font-size:clamp(17px,3.7vw,21px);line-height:1.29;max-width:35em}.pitch br{display:none}
+.choose{gap:9px;max-width:545px;padding-top:25px;font-size:clamp(13px,3.55vw,16px)}.choice{gap:8px}.cta{min-height:48px}.choice small{font-size:.91em}
+.pile{height:48vw;min-height:179px;max-height:328px;margin-top:8px}
+.print{width:46vw;height:var(--mh);aspect-ratio:var(--ratio);left:var(--mc);transform:translate(-50%,var(--mp)) rotate(var(--angle));border-radius:4px}
+.print.on{transform:translate(calc(-50% + var(--offset)),-4vw) scale(1.11) rotate(-1deg)}
+.hint{left:49%;bottom:26.3vw;padding:0 0 9px 6px}.hint span{padding:5px 8px;font-size:12px}
+.bar{margin:0 5.2vw;padding:23px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 7px}.brand{gap:7px;font-size:18px}.brand img{width:24px}
+.links,.social{display:contents}.social a:last-child{grid-row:1;grid-column:2;justify-self:end}
+.bar :is(a,button){padding:9px 0;text-align:left}.bar :is(a,button):after{bottom:4px}
+canvas{height:26vw}dialog{padding:36px 22px 24px}
+}
+@media(max-width:370px){.choose{font-size:12px}.brand{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style><link rel="stylesheet" href="main.css"><link rel="stylesheet" href="mobile.css"></head>
+<body id="top">
+<nav id="dock" aria-label="Меню сайта">
+<div id="panel" inert><div class="panel-top">Меню <img src="assets/mark.webp" alt="" class="" loading="lazy"></div>
+<a href="#portfolio">Проекты</a>
+<a href="#services">Услуги</a>
+<a href="#steps">Этапы работы</a>
+<a href="#team">Команда</a>
+<a href="#reviews">Отзывы</a>
+<a href="#faq">Частые вопросы</a>
+<div class="panel-bottom"><a href="https://t.me/kjululia" target="_blank" rel="noopener">Telegram ↗</a><a href="#contact">Обсудить проект ↗</a></div></div>
+<button id="toggle" aria-expanded="false" aria-controls="panel"><span>Меню</span><i></i></button></nav>
+<main>
+<section class="story" aria-label="Юлия Пешко, веб-дизайнер">
+<div class="pin">
+<div class="scene intro">
+<div class="logo"><img src="assets/mark.webp" alt="" class="" loading="eager"><img src="assets/logotext.webp" alt="kjululia" class="" loading="eager"></div>
+<div class="lead">
+<h1>Вы знаете свой бизнес,<br>я знаю, как рассказать о<br>нём через сайт</h1>
+<p>Объединяю маркетинг, дизайн и разработку, чтобы ваши клиенты понимали ценность продукта и могли легко сделать следующий шаг к покупке</p>
+<a class="cta hero-cta" href="#contact">Обсудить проект</a></div>
+<img src="assets/standing.webp" alt="Юлия в жёлтом свитере у рабочего стола" class="stand" loading="eager">
+<span class="pointer note-a">веб-дизайнер, разработка под ключ</span>
+<span class="pointer note-b">сайты на Tilda</span>
+<img src="assets/video-cover.webp" alt="Юлия Пешко" class="clip" loading="eager">
+</div>
+<div class="scene stats">
+<h2>Что происходит, когда маркетинг,<br>дизайн и разработка работают<br>вместе</h2>
+<img src="assets/yellow.webp" alt="" class="smear" loading="eager">
+<div class="film" aria-hidden="true"><img src="assets/ivan.webp" alt="" class="" loading="eager"><img src="assets/mono1.webp" alt="" class="" loading="eager"><img src="assets/mono2.webp" alt="" class="" loading="eager"><img src="assets/ivan.webp" alt="" class="" loading="eager"><img src="assets/mono1.webp" alt="" class="" loading="eager"><img src="assets/mono2.webp" alt="" class="" loading="eager"></div>
+<img src="assets/sitting.webp" alt="Юлия работает за ноутбуком" class="sit" loading="eager">
+<img src="assets/stat1.webp" alt="Сумма заказов 2 421 051 ₽" class="stat s1" loading="eager"><img src="assets/stat2.webp" alt="Сумма заказов 2 714 000 ₽" class="stat s2" loading="eager"><img src="assets/stat3.webp" alt="Конверсия 3,71%" class="stat s3" loading="eager"><img src="assets/stat4.webp" alt="Конверсия 21,62%" class="stat s4" loading="eager">
+</div></div></section>
+<section class="manifest">
+<h2>И ещё один результат, который<br>сложнее измерить в цифрах</h2>
+<p>Узнаваемый визуальный стиль, благодаря которому ваш бизнес запоминают и отличают от конкурентов.</p></section>
+<section class="projects chocolate" id="portfolio"><h2>За 6 лет разработала более<br>70 проектов в 24 нишах</h2>
+<div class="projects-row"><button class="project" data-case="0" aria-label="Смотреть проект Brow Room"><img src="assets/project1.webp" alt="Brow Room" class="" loading="lazy"><span aria-hidden="true">+</span></button><button class="project" data-case="1" aria-label="Смотреть проект Ирина Шафеева"><img src="assets/project2.webp" alt="Ирина Шафеева" class="" loading="lazy"><span aria-hidden="true">+</span></button><button class="project" data-case="2" aria-label="Смотреть проект Магазин косметики"><img src="assets/serum.webp" alt="Магазин косметики" class="" loading="lazy"><span aria-hidden="true">+</span></button><button class="project" data-case="3" aria-label="Смотреть проект Иван Захаров"><img src="assets/chair.webp" alt="Иван Захаров" class="" loading="lazy"><span aria-hidden="true">+</span></button></div>
+<button id="all" class="cta">Посмотреть все проекты</button></section>
+<section class="estimate chocolate" id="cost"><h2>Сколько будет стоить<br>ваш сайт?</h2>
+<p>Опишите задачу в брифе или на бесплатном созвоне, в обоих случаях получите смету с перечнем работ</p>
+<div class="est-buttons"><button data-dialog="call" class="cta">Записаться на онлайн-встречу</button><button data-dialog="brief" class="cta">Подробно заполнить бриф</button></div>
+<img src="assets/moss.webp" alt="Инструменты для работы над сайтом на островке мха" class="moss" loading="lazy"></section>
+<section id="services" class="split block"><div class="selector"><h2 class="eyebrow">Мои услуги</h2>
+<div class="service-list"><button data-index="0" aria-pressed="true" aria-controls="example">Лендинги</button><button data-index="1" aria-pressed="false" aria-controls="example">Интернет-магазины</button><button data-index="2" aria-pressed="false" aria-controls="example">Платформы для обучения</button><button data-index="3" aria-pressed="false" aria-controls="example">SEO-продвижение</button></div>
+<p id="desc">На одной странице расскажу об услуге и покажу примеры, чтобы клиенту было проще оставить заявку.</p></div>
+<div id="example" aria-live="polite"><figure  class="sample active"><div><img src="assets/ivan.webp" alt="Лендинги" class="" loading="lazy"></div><figcaption>Иван Захаров  /  Сайт ведущего</figcaption></figure><figure inert class="sample"><div><img src="assets/serum.webp" alt="Интернет-магазины" class="" loading="lazy"></div><figcaption>Интернет-магазин косметики  /  Каталог и заказ</figcaption></figure><figure inert class="sample"><div><img src="assets/brows.webp" alt="Платформы для обучения" class="" loading="lazy"></div><figcaption>Brow Room  /  От оплаты до первого урока</figcaption></figure><figure inert class="sample"><div><img src="assets/auto.webp" alt="SEO-продвижение" class="" loading="lazy"><div class="query">Поисковый запрос<strong>подбор авто из Германии</strong></div></div><figcaption>Пример для автоподбора  /  Структура страниц</figcaption></figure></div></section>
+<section class="split block start"><div class="mosaic"><img src="assets/desk.webp" alt="Юлия за рабочим столом" class="" loading="lazy"><img src="assets/hands.webp" alt="" class="" loading="lazy"><img src="assets/scarf.webp" alt="" class="" loading="lazy"></div>
+<div><div class="eyebrow">С чего начать</div><h2>Для начала хватит<br><em>одного голосового</em></h2>
+<p>Расскажите, чем вы занимаетесь и для чего нужен сайт. Если есть презентация, старый сайт или соцсети, пришлите ссылку. Дальше я задам вопросы, соберу структуру и напишу тексты.</p>
+<a target="_blank" rel="noopener" href="https://t.me/kjululia">Написать в Telegram ↗</a></div></section>
+<section class="block chocolate" id="steps"><div class="step-top"><h2>Как мы будем работать<br><em>над вашим сайтом</em></h2>
+<div class="metrics"><p><b>5</b>этапов работы</p><p><b>2</b>специалиста</p><p><b>6</b>раундов правок</p></div></div>
+<div class="step"><span>01</span><h3>Обсуждаем задачу</h3><p>Вы получите план сайта и смету с ценой каждого этапа.</p></div><div class="step"><span>02</span><h3>Изучаю продукт и пишу тексты</h3><p>Вы увидите черновик сайта со всеми разделами и текстами.</p></div><div class="step"><span>03</span><h3>Создаю дизайн</h3><p>Вы увидите, как сайт будет выглядеть на телефоне и компьютере.</p></div><div class="step"><span>04</span><h3>Собираем и проверяем сайт</h3><p>Вы сможете открыть сайт по ссылке и отправить пробную заявку.</p></div><div class="step"><span>05</span><h3>Запускаем сайт</h3><p>Вы получите доступ к сайту и видео о том, как его обновлять.</p></div></section>
+<section class="split block plan"><div><h2>Вы всегда знаете,<br><em>на каком этапе сайт</em></h2><div class="brief"><img src="assets/studio.webp" alt="" class="" loading="lazy"><img src="assets/mark.webp" alt="" class="" loading="lazy"><div><h3>Разработка сайта</h3><span>Этап 03 / Дизайн</span></div><p>Материалы<span>Тексты и фото</span></p><p>Документы<span>Договор, счета, чеки</span></p><p>План работ<span>Этапы и сроки</span></p></div></div>
+<div class="conditions"><div><h3>На связи со мной</h3><p>Я веду проект от первой встречи до запуска и координирую разработку.</p></div><div><h3>Документы и сроки под рукой</h3><p>Соберу план работ, материалы, договор и счета на одной странице.</p></div><div><h3>Поэтапная оплата</h3><p>Заранее согласуем график платежей и закрепим его в договоре.</p></div><div><h3>Шесть раундов правок</h3><p>По два раунда на прототип, дизайн и вёрстку уже входят в стоимость.</p></div><div><h3>Помощь после запуска</h3><p>Покажу, как обновлять сайт, запишу инструкцию и отвечу на вопросы.</p></div></div></section>
+<section id="team" class="block"><h2>Мы с Витей делаем<br><em>сайты вместе уже 6 лет</em></h2>
+<div class="people"><div><h3>Юлия Пешко</h3><small>Веб-дизайнер и руководитель проекта</small><p>Обсуждаю с вами задачу, изучаю продукт, пишу тексты и создаю дизайн. Перед запуском проверяю, что всё работает так, как мы с вами задумали.</p><p>А когда меня нет в Figma, я, скорее всего, на сайкле.</p></div>
+<div class="pair"><img src="assets/julia.webp" alt="Юлия Пешко" class="" loading="lazy"><img src="assets/studio.webp" alt="" class="" loading="lazy"></div>
+<div><h3>Виктор</h3><small>Разработчик</small><p>Витя собирает сайт на Tilda, подключает оплату и другие сервисы. Пишет код для анимации, фильтров и сложных каталогов.</p></div></div></section>
+<section class="block reviews" id="reviews"><h2>Что говорят клиенты</h2>
+<div><figure><img src="assets/rod.webp" alt="" class="" loading="lazy"><blockquote>Это прекрасно, это красиво, это очень удобно, просто невероятно, мне очень нравится. Спасибо.</blockquote><figcaption>Ирина Шафеева<small>Личный кабинет</small></figcaption></figure><figure><img src="assets/serum.webp" alt="" class="" loading="lazy"><blockquote>Я пришла с довольно смутным ТЗ, но Юля с полуслова уловила (или почувствовала) эстетику моего будущего сайта.</blockquote><figcaption>Лариса Попова<small>Интернет-магазин косметики</small></figcaption></figure><figure><img src="assets/hands.webp" alt="" class="" loading="lazy"><blockquote>Мне очень нравится сайт )
+Он даже лучше, чем я себе представляла</blockquote><figcaption>Елизавета Бордо<small>Дизайн сайта</small></figcaption></figure></div></section>
+<section id="faq" class="block chocolate"><div><p class="eyebrow">Частые вопросы</p><h2>Возможно, вы тоже<br>хотели об этом<br><em>спросить</em></h2></div>
+<div><details name="question"><summary>Что делать, если я пока не понимаю, какой сайт мне нужен?</summary><p>Это нормально. Для этого и нужна первая консультация. Обсудим ваш бизнес, покупателей и задачи, после чего я предложу подходящий формат сайта. Если вашу задачу можно решить проще и с меньшими вложениями, я об этом скажу.</p></details>
+<details name="question"><summary>Нужно ли самостоятельно готовить тексты и техническое задание?</summary><p>Готовить техническое задание необязательно. На встрече я задам вопросы о вашем бизнесе, продукте и клиентах, а затем самостоятельно разработаю структуру и напишу тексты. Вам останется проверить информацию и согласовать её.</p></details>
+<details name="question"><summary>А если у меня нет профессиональных фотографий?</summary><p>Посмотрим, какие материалы у вас уже есть и чего не хватает для проекта. В зависимости от задачи подберём изображения, подготовим рекомендации для фотосъёмки или создадим визуальный контент с помощью нейросетей. Дополнительные расходы согласуем заранее.</p></details>
+<details name="question"><summary>Что будет, если мне не понравится дизайн?</summary><p>Перед разработкой мы обсудим ваши предпочтения, изучим примеры сайтов и определим, какие визуальные решения вам близки. Сначала согласуем дизайн-концепцию и только после этого перейдём к остальным страницам.
+
+На каждом этапе предусмотрено по два раунда правок.</p></details>
+<details name="question"><summary>Можно ли доработать существующий сайт?</summary><p>Да, для начала пришлите ссылку и расскажите, что вас не устраивает. Я посмотрю сайт и предложу, какие изменения помогут решить вашу задачу и есть ли смысл в полной переработке.</p></details>
+<details name="question"><summary>Какие расходы будут после запуска сайта?</summary><p>Для работы сайта потребуется оплачивать тариф Tilda и продлевать доменное имя. В зависимости от функционала могут понадобиться дополнительные сервисы. Обо всех необходимых расходах расскажу до начала разработки.</p></details>
+<details name="question"><summary>Смогу ли я самостоятельно вносить изменения?</summary><p>Да, после запуска вы получите доступы и видеоинструкцию. Покажу, как менять тексты, фотографии, цены, добавлять товары и работать с основными функциями вашего сайта.</p></details>
+<details name="question"><summary>Будет ли сайт приносить заявки сразу после запуска?</summary><p>Чтобы получать заявки, необходимо привлекать на сайт потенциальных клиентов. Это можно делать через рекламу, поисковые системы, социальные сети и другие каналы.
+
+При разработке я учитываю, откуда будут приходить посетители и что поможет им принять решение. Если вам потребуется продвижение, мы можем отдельно обсудить SEO и подключение специалиста по рекламе.</p></details>
+<details name="question"><summary>Можно ли оплатить разработку частями?</summary><p>Да, работа оплачивается поэтапно. Стоимость каждого этапа и график платежей согласовываем до начала проекта и фиксируем в договоре.</p></details>
+<details name="question"><summary>Вы работаете с клиентами из других городов и стран?</summary><p>Да, все этапы проходят онлайн. Мы созваниваемся, согласовываем материалы и обмениваемся документами дистанционно. Среди моих клиентов есть предприниматели из России и других стран.</p></details></div></section>
+</main>
+<dialog id="case-view"><button aria-label="Закрыть" class="close-case">×</button><div id="case-body"></div></dialog>
+<div class="sheet" id="contact">
+<section class="invite" aria-labelledby="heading"><div class="row">
+<h2 id="heading">Давайте разберёмся,<br>какой сайт вам нужен</h2>
+<div><p class="pitch">Расскажите о&nbsp;задаче, даже если у&nbsp;вас пока нет&nbsp;ТЗ. <br>Я предложу формат сайта и&nbsp;пришлю смету со&nbsp;сроками <br>и&nbsp;стоимостью каждого этапа.</p>
+<div class="choose"><div class="choice"><button class="cta" data-dialog="call">Записаться на созвон</button><small>30 минут, бесплатно</small></div>
+<div class="choice"><button class="cta outline" data-dialog="brief">Заполнить бриф</button><small>Смета без созвона</small></div></div></div>
+</div></section>
+<section class="works" id="works" aria-label="Дизайн-концепции">
+<div class="pile"><button class="print" aria-pressed="false" aria-label="Род.Дом." data-key="rod" style="--cx:12.8125%;--down:2.2395833333333335vw;--angle:-8deg;--z:1;--w:20.833333333333336vw;--h:11.770833333333334vw;--mh:25.99vw;--ratio:400/226;--mc:10%;--mp:38%;--offset:17vw"><img src="assets/rod.webp" draggable="false" alt=""></button>
+<button class="print" aria-pressed="false" aria-label="Иван Захаров" data-key="ivan" style="--cx:30.416666666666668%;--down:4.375vw;--angle:5deg;--z:3;--w:21.5625vw;--h:12.552083333333334vw;--mh:26.77777777777778vw;--ratio:414/241;--mc:29%;--mp:52%;--offset:2vw"><img src="assets/ivan.webp" draggable="false" alt=""></button>
+<button class="print" aria-pressed="false" aria-label="Комната бровей" data-key="brows" style="--cx:50.052083333333336%;--down:2.65625vw;--angle:-3deg;--z:5;--w:22.8125vw;--h:14.583333333333334vw;--mh:29.40639269406393vw;--ratio:438/280;--mc:50%;--mp:15%;--offset:0vw"><img src="assets/brows.webp" draggable="false" alt=""></button>
+<button class="print" aria-pressed="false" aria-label="SEVUDM Auto" data-key="auto" style="--cx:69.27083333333334%;--down:4.375vw;--angle:7.5deg;--z:4;--w:21.458333333333336vw;--h:12.5vw;--mh:26.796116504854368vw;--ratio:412/240;--mc:71%;--mp:51%;--offset:-2vw"><img src="assets/auto.webp" draggable="false" alt=""></button>
+<button class="print" aria-pressed="false" aria-label="Интернет-магазин косметики" data-key="serum" style="--cx:86.61458333333334%;--down:3.28125vw;--angle:-6deg;--z:2;--w:20.3125vw;--h:13.645833333333334vw;--mh:30.902564102564103vw;--ratio:390/262;--mc:90%;--mp:31%;--offset:-17vw"><img src="assets/serum.webp" draggable="false" alt=""></button>
+<div class="hint" aria-hidden="true"><span>наведите на макет</span><svg viewBox="0 0 20 22"><path d="M0 22 5 1 10.2 8.4 19 11Z"/></svg></div></div></section>
+<footer>
+<div class="bar"><a class="brand" href="#top"><img alt="" src="assets/mark.webp">Юлия Пешко</a>
+<nav class="links" aria-label="Разделы сайта"><a href="#portfolio">Проекты</a><button data-dialog="prices">Услуги и цены</button><a href="#steps">Этапы</a><a href="#team">Команда</a></nav>
+<div class="social"><a href="https://t.me/kjululia" target="_blank" rel="noopener noreferrer">Telegram  ↗</a><a href="#top">Наверх  ↑</a></div></div>
+<canvas role="img" aria-label="kjululia"></canvas>
+</footer></div>
+<dialog id="modal"><button class="close" type="button" aria-label="Закрыть">×</button><div id="inside"></div></dialog>
+<script>
+(()=>{
+'use strict';
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const pile=$('.pile'),cards=$$('.print'),mReduce=matchMedia('(prefers-reduced-motion: reduce)'),narrow=matchMedia('(max-width:800px)');
+let pinned=null,hover=null,kbd=null;
+const update=()=>{
+ const focus=kbd||hover||pinned;
+ for(const el of cards){el.classList.toggle('on',focus===el);el.setAttribute('aria-pressed',String(pinned===el))}
+ pile.classList.toggle('active',!!focus)
+};
+const guide=()=>$('.hint span').textContent=matchMedia('(hover: none)').matches||narrow.matches?'нажмите на макет':'наведите на макет';
+guide();narrow.addEventListener('change',guide);
+for(const [i,el] of cards.entries()){
+ if(!mReduce.matches){el.classList.add('enter');setTimeout(()=>el.classList.remove('enter'),80+65*i)}
+ el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!narrow.matches){hover=el;update()}});
+ el.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||narrow.matches||mReduce.matches)return;
+ const rect=el.getBoundingClientRect(),t=Math.max(-1,Math.min(1,(e.clientX-rect.x)/rect.width-.5));
+ el.style.setProperty('--tilt',t*3+'deg');el.style.setProperty('--lean-x',t*rect.width*.032+'px')
+ });
+ el.addEventListener('pointerleave',()=>{if(hover===el)hover=null;el.style.removeProperty('--lean-x');el.style.removeProperty('--tilt');update()});
+ el.addEventListener('focus',()=>{if(el.matches(':focus-visible')){kbd=el;update()}});
+ el.addEventListener('blur',()=>{if(kbd===el)kbd=null;update()});
+ el.addEventListener('click',()=>{pinned=pinned===el?null:el;hover=null;kbd=null;update()})
+}
+function clearPile(){hover=null;kbd=null;pinned=null;update()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')clearPile()});
+document.addEventListener('pointerdown',e=>{if(!pile.contains(e.target))clearPile()});
+
+const modal=$('#modal'),inside=$('#inside');
+const info={
+ prices:'<h2>Услуги и цены</h2>'+[['Интернет-магазин','от 100 000 ₽'],['Сайт для курса или школы','от 90 000 ₽'],['Лендинг','от 70 000 ₽'],['Дизайн сайта и доработки','от 40 000 ₽'],['Графический дизайн','по договорённости'],['SEO и GEO','20 000 ₽/мес.']].map(([n,p])=>'<div class="price"><span>'+n+'</span><b>'+p+'</b></div>').join(''),
+ stages:'<h2>Этапы разработки</h2><ol><li>Знакомимся, обсуждаем задачу и согласовываем смету.</li><li>Изучаю продукт, собираю структуру сайта и пишу тексты.</li><li>Согласовываем концепцию. Я готовлю дизайн для компьютеров и телефонов.</li><li>Собираем сайт на Tilda, подключаем сервисы и проверяем формы.</li><li>Запускаем сайт и передаём вам доступы и видеоинструкцию.</li></ol>',
+ team:'<h2>Кто работает над сайтом</h2><p><strong>Юлия Пешко</strong></p><p>Общаюсь с вами на всех этапах проекта. Изучаю продукт, собираю структуру, пишу тексты и разрабатываю дизайн.</p><p><strong>Виктор</strong></p><p>Собирает сайт на Tilda, подключает сервисы, создаёт анимацию и настраивает каталоги.</p>'
+};
+function show(key){
+ if(info[key]){inside.innerHTML=info[key]+'<button class="cta" id="discuss">Обсудить проект</button>';$('#discuss').onclick=()=>show('call')}
+ else {
+ const call=key==='call',questions=call?['Как вас зовут?','Что хотите обсудить?','Когда удобно созвониться?']:['Чем вы занимаетесь?','Что должны сделать клиенты на сайте?','Какие функции понадобятся?','Какие сроки и бюджет вы рассматриваете?'];
+ const start=call?'Здравствуйте, Юлия! Хочу записаться на бесплатный созвон.':'Здравствуйте, Юлия! Хочу получить смету по брифу.';
+ inside.innerHTML='<h2>'+(call?'Записаться на созвон':'Получить смету без созвона')+'</h2><p>'+(call?'За 30 минут обсудим проект и подберём формат сайта.':'Если пока нет ответа на какой-то вопрос, оставьте поле пустым.')+'</p><form>'+questions.map((v,i)=>'<label>'+v+(i===1?'<textarea rows="3" maxlength="450"></textarea>':'<input maxlength="170">')+'</label>').join('')+'<button type="submit" class="cta">Подготовить сообщение</button></form>';
+ const form=inside.querySelector('form');
+ form.onsubmit=e=>{
+  e.preventDefault();const lines=[start];
+  [...form.elements].slice(0,questions.length).forEach((input,i)=>{if(input.value.trim())lines.push(questions[i]+'\n'+input.value.trim())});
+  const result=document.createElement('div');result.innerHTML='<textarea rows="7" aria-label="Ваше сообщение"></textarea><p class="pnote">Проверьте текст и скопируйте его в чат с Юлией. Сообщение ещё не отправлено.</p><button class="cta" id="copy">Скопировать текст</button><a class="cta outline" href="https://t.me/kjululia" target="_blank" rel="noopener noreferrer">Открыть Telegram ↗</a>';
+  const fld=result.querySelector('textarea');fld.value=lines.join('\n\n');form.replaceWith(result);
+  result.querySelector('button').onclick=async function(){fld.focus();fld.select();try{await navigator.clipboard.writeText(fld.value);this.textContent='Текст скопирован'}catch{this.textContent=document.execCommand('copy')?'Текст скопирован':'Выделенный текст можно скопировать вручную'}}
+ }
+ }
+ if(!modal.open)modal.showModal();modal.scrollTop=0
+}
+$$('[data-dialog]').forEach(n=>n.onclick=()=>show(n.dataset.dialog));$('.close').onclick=()=>modal.close();
+modal.addEventListener('click',e=>{if(e.target===modal){const b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()}});
+/* Точки букв рассчитаны по контуру Inter Tight ExtraBold. Координаты в сетке 1920 × 468. */
+const mask=["000000000000000000000000000000000000000000000057898750000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000047898850000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000003899999998300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000799999998300000000000000000000000000000000000000000000","000000000000000000000000000000000000000000028999999999820000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008999999999930000000000000000000000000000000000000000000","035555555555555000000000000000000000000000079999999999970000000000000000000000000000000000000000000000003555555555555500000000000000000000000000000000000000000000000045555555555555000069999999999980000000000000000000000000000000000000000000","069999999999999000000000000000000000000000299999999999993000000000000000000000000000000000000000000000005999999999999930000000000000000000000000000000000000000000000069999999999998000099999999999994000000000000000000000000000000000000000000","069999999999999000000000000000000000000000599999999999995000000000000000000000000000000000000000000000005999999999999930000000000000000000000000000000000000000000000069999999999998000499999999999996000000000000000000000000000000000000000000","069999999999999000000000000000000000000000599999999999996000000000000000000000000000000000000000000000005999999999999930000000000000000000000000000000000000000000000069999999999998000499999999999996000000000000000000000000000000000000000000","069999999999999000000000000000000000000000599999999999995000000000000000000000000000000000000000000000005999999999999930000000000000000000000000000000000000000000000069999999999998000499999999999996000000000000000000000000000000000000000000","069999999999999000000000000000000000000000299999999999993000000000000000000000000000000000000000000000005999999999999930000000000000000000000000000000000000000000000069999999999998000099999999999994000000000000000000000000000000000000000000","069999999999999000000000000000000000000000079999999999970000000000000000000000000000000000000000000000005999999999999930000000000000000000000000000000000000000000000069999999999998000069999999999980000000000000000000000000000000000000000000","069999999999999000000000000000000000000000028999999999820000000000000000000000000000000000000000000000005999999999999930000000000000000000000000000000000000000000000069999999999998000008999999999930000000000000000000000000000000000000000000","069999999999999000000000000000000000000000002899999998300000000000000000000000000000000000000000000000005999999999999930000000000000000000000000000000000000000000000069999999999998000000799999998300000000000000000000000000000000000000000000","069999999999999000000000000000000000000000000057898750000000000000000000000000000000000000000000000000005999999999999930000000000000000000000000000000000000000000000069999999999998000000047898750000000000000000000000000000000000000000000000","069999999999999000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005999999999999930000000000000000000000000000000000000000000000069999999999998000000000000000000000000000000000000000000000000000000000000","069999999999999000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005999999999999930000000000000000000000000000000000000000000000069999999999998000000000000000000000000000000000000000000000000000000000000","069999999999999000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005999999999999930000000000000000000000000000000000000000000000069999999999998000000000000000000000000000000000000000000000000000000000000","069999999999999000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005999999999999930000000000000000000000000000000000000000000000069999999999998000000000000000000000000000000000000000000000000000000000000","069999999999999000000000000566666666666666466666666666663000466666666666650000000000000566666666666650005999999999999930005666666666666400000000000005666666666666400069999999999998000066666666666663000000000000002567888988876530000000000000","069999999999999000000000006999999999999998499999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000000000000689999999999999998630000000000","069999999999999000000000059999999999999982399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000000000069999999999999999999997400000000","069999999999999000000000399999999999999940399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000000004899999999999999999999999960000000","069999999999999000000000899999999999999500399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000000059999999999999999999999999998200000","069999999999999000000007999999999999996000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000000599999999999999999999999999999820000","069999999999999000000069999999999999970000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000004999999999999999999999999999999980000","069999999999999000000499999999999999820000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000008999999999999999999999999999999996000","069999999999999000002899999999999999300000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000069999999999999999999999999999999999000","069999999999999000008999999999999995000000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000099999999999999987778999999999999999600","069999999999999000069999999999999960000000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000599999999999997300000489999999999999800","069999999999999000599999999999999700000000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000799999999999960000000028999999999999900","069999999999999003999999999999998000000000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000899999999999800000000006999999999999930","069999999999999008999999999999983000000000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000667777788888500000000004999999999999940","069999999999999079999999999999940000000000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000000000000000000000000005999999999999940","069999999999999799999999999999500000000000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000000000000000000000000007999999999999940","069999999999999999999999999997000000000000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000000000000000000000003589999999999999940","069999999999999999999999999980000000000000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000000000000000345667899999999999999999940","069999999999999999999999999820000000000000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000000000035789999999999999999999999999940","069999999999999999999999999930000000000000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000000005899999999999999999999999999999940","069999999999999999999999999970000000000000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000000589999999999999999999999999999999940","069999999999999999999999999995000000000000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000007999999999999999999999999999999999940","069999999999999999999999999999200000000000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000079999999999999999999999999999999999940","069999999999999999999999999999700000000000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995000699999999999999999999999999999999999940","069999999999999999999999999999950000000000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999600000000000009999999999999600069999999999998000099999999999995003999999999999999999998753999999999999940","069999999999999999999999999999982000000000399999999999994000799999999999980000000000000899999999999970005999999999999930009999999999999700000000000009999999999999600069999999999998000099999999999995007999999999999999765300003999999999999940","069999999999999999999999999999997000000000399999999999994000799999999999990000000000000999999999999970005999999999999930009999999999999700000000000049999999999999600069999999999998000099999999999995009999999999999960000000003999999999999940","069999999999999993899999999999999400000000399999999999994000799999999999993000000000004999999999999970005999999999999930008999999999999800000000000069999999999999600069999999999998000099999999999995049999999999999400000000003999999999999940","069999999999999940599999999999999800000000399999999999994000799999999999996000000000007999999999999970005999999999999930008999999999999950000000000089999999999999600069999999999998000099999999999995069999999999996000000000004999999999999940","069999999999999500079999999999999970000000399999999999994000799999999999999400000000059999999999999970005999999999999930008999999999999980000000000799999999999999600069999999999998000099999999999995079999999999994000000000006999999999999940","069999999999999000039999999999999994000000399999999999994000699999999999999840000000699999999999999970005999999999999930007999999999999998200000007999999999999999600069999999999998000099999999999995079999999999993000000000008999999999999940","069999999999999000005999999999999998000000399999999999994000499999999999999997432368999999999999999970005999999999999930006999999999999999964224689999999999999999600069999999999998000099999999999995079999999999995000000000069999999999999940","069999999999999000000899999999999999600000399999999999994000099999999999999999999999999999999999999970005999999999999930005999999999999999999999999999999999999999600069999999999998000099999999999995069999999999998000000000699999999999999940","069999999999999000000399999999999999940000399999999999994000089999999999999999999999999999999999999970005999999999999930000999999999999999999999999999999999999999600069999999999998000099999999999995069999999999999830000047999999999999999940","069999999999999000000069999999999999980000399999999999994000059999999999999999999999999899999999999970005999999999999930000799999999999999999999999998999999999999600069999999999998000099999999999995049999999999999998777899999999999999999940","069999999999999000000008999999999999996000399999999999994000008999999999999999999999999599999999999970005999999999999930000399999999999999999999999996999999999999600069999999999998000099999999999995009999999999999999999999999999999999999940","069999999999999000000004999999999999999300399999999999994000005999999999999999999999998399999999999970005999999999999930000079999999999999999999999966999999999999600069999999999998000099999999999995006999999999999999999999999899999999999940"],canvas=$('canvas'),ctx=canvas.getContext('2d');
+const dots=[];
+mask.forEach((s,j)=>{for(let i=0;i<s.length;i++){const c=+s[i];if(c)dots.push({hx:8*i+4,hy:8*j+40,x:8*i+4,y:8*j+40,vx:0,vy:0,r:c*3.37/9})}});
+let px=-1e6,py=-1e6,ring=null,raf=0,stamp=0,visible=true,W,H,radius=100;
+const colors=Array.from({length:25},(_,i)=>'rgb('+[250+5*i/24,247-37*i/24,242-137*i/24].map(Math.round).join(',')+')');
+function paint(){
+ ctx.setTransform(canvas.width/1920,0,0,canvas.height/468,0,0);ctx.clearRect(0,0,1920,468);const groups=Array.from({length:25},()=>[]);
+ for(let q of dots)groups[Math.min(24,Math.round(Math.hypot(q.x-q.hx,q.y-q.hy)*24/32))].push(q);
+ for(let i=0;i<groups.length;i++){
+  const group=groups[i];if(!group.length)continue;
+  ctx.fillStyle=colors[i];ctx.beginPath();
+  for(let q of group){ctx.moveTo(q.x+q.r,q.y);ctx.arc(q.x,q.y,q.r,0,Math.PI*2)}ctx.fill()
+ }
+}
+function resize(){
+ const box=canvas.getBoundingClientRect();W=box.width;H=box.height;
+ const dpr=Math.min(3,window.devicePixelRatio||1);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+ radius=Math.max(95,Math.min(230,85*1920/W));paint()
+}
+function run(t){
+ raf=0;if(!visible)return;
+ const reduced=mReduce.matches,dt=stamp?Math.max(.25,Math.min(2,(t-stamp)/16.67)):1;stamp=t;
+ let live=false;const age=ring?t-ring.t:9999,damp=Math.pow(.84,dt);
+ if(age>950)ring=null;
+ for(let q of dots){
+  if(reduced){q.x=q.hx;q.y=q.hy;q.vx=q.vy=0;continue}
+  let vx=q.vx,vy=q.vy;
+  const dx=q.x-px,dy=q.y-py,d2=dx*dx+dy*dy;
+  if(d2<radius*radius){let d=Math.sqrt(d2)+.001,force=(1-d/radius)*2.65*dt;vx+=dx/d*force;vy+=dy/d*force}
+  if(ring){
+   const rx=q.hx-ring.x,ry=q.hy-ring.y,d=Math.sqrt(rx*rx+ry*ry)+.001;
+   const band=1-Math.min(1,Math.abs(d-age*1.12)/39);
+   if(band>0){const f=band*3.9*(1-age/950)*dt;vx+=rx/d*f;vy+=ry/d*f}
+  }
+  q.vx=(vx+(q.hx-q.x)*.05*dt)*damp;q.vy=(vy+(q.hy-q.y)*.05*dt)*damp;
+  q.x+=q.vx*dt;q.y+=q.vy*dt;
+  if(Math.abs(q.vx)+Math.abs(q.vy)>.02) live=true;
+  else if(px<-1e4 && !ring){if(Math.abs(q.x-q.hx)+Math.abs(q.y-q.hy)<.1){q.x=q.hx;q.y=q.hy;q.vx=q.vy=0}else live=true}
+ }
+ paint();if(!reduced&&(live||ring))raf=requestAnimationFrame(run);else stamp=0
+}
+const wake=()=>{if(visible&&!raf)raf=requestAnimationFrame(run)};
+const point=e=>{const b=canvas.getBoundingClientRect();return [(e.clientX-b.left)*1920/b.width,(e.clientY-b.top)*468/b.height]};
+canvas.addEventListener('pointermove',e=>{if(mReduce.matches||e.pointerType==='touch')return;[px,py]=point(e);wake()});
+const away=()=>{px=py=-1e6;wake()};
+canvas.addEventListener('pointerleave',away);canvas.addEventListener('pointercancel',away);
+canvas.addEventListener('pointerdown',e=>{if(mReduce.matches)return;const [x,y]=point(e);ring={x,y,t:performance.now()};wake()});
+mReduce.addEventListener('change',()=>{ring=null;away()});
+new ResizeObserver(resize).observe(canvas);new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible){stamp=0;wake()}}).observe(canvas);resize();
+})();
+</script>
+<script src="main.js"></script></body></html>
